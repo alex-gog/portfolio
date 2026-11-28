@@ -68,6 +68,7 @@ section{
     padding: 10rem 9% 10rem;
 }
 .home{
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -253,38 +254,71 @@ span{
 }
 .about{
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 10rem;
+    gap: 6rem;
     background: var(--second-bg-color);
     color: white;
+    transform: translateZ(0);
 }
 .about h2 span,
 .contact h2 span{
     color: var(--main-color);
     text-shadow: 0 0 50px var(--main-color);
 }
-.about-img{
+.about-code {
+    flex: 1;
+    max-width: 62rem;
+    background: var(--bg-color);
+    border: 2px solid rgba(4, 255, 251, 0.3);
+    border-radius: 2rem;
+    padding: 3.5rem 4rem;
+    box-shadow: 0 0 25px rgba(4, 255, 251, 0.12);
+    transition: 0.3s ease-in-out;
+}
+.about-code:hover {
+    border-color: var(--main-color);
+    box-shadow: 0 0 35px rgba(4, 255, 251, 0.25);
+    transform: translateY(-5px);
+}
+.code-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.dot {
+    width: 1.2rem;
+    height: 1.2rem;
     border-radius: 50%;
 }
-.about-img img{
-    position: relative;
-    width: 32vw;
-    height: 32vw;
-    object-fit: cover;
-    border-radius: 50%;
-    box-shadow: 0 0 25px var(--main-color);
-    top: 1rem;
-    cursor: pointer;
-    transition: 0.4s ease-in-out;
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+.code-title {
+    margin-left: 1rem;
+    font-size: 1.4rem;
+    color: #888888;
 }
-.about-img img:hover{
-    box-shadow: 0 0 50px var(--main-color),
-                0 0 100px var(--main-color);
+.about-code pre {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    overflow-x: auto;
 }
+.code-keyword { color: #c678dd; }
+.code-string { color: var(--main-color); }
+.code-boolean { color: #e5c07b; }
 .heading{
     text-align: center;
     font-size: 8rem;
+}
+.about-content {
+    flex: 1;
+    max-width: 55rem;
 }
 .about-content h2{
     text-align: left;
@@ -312,7 +346,6 @@ span{
     right: -8px;
     animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
 }
-
 ::-webkit-scrollbar {
     width: 15px;
 }
@@ -439,4 +472,126 @@ span{
 .copyright {
     font-size: 1.4rem;
     color: #888888;
+}
+
+@media (max-width: 1200px) {
+    html {
+        font-size: 55%;
+    }
+}
+
+@media (max-width: 991px) {
+    .header {
+        padding: 2rem 4%;
+    }
+    section {
+        padding: 10rem 4% 4rem;
+    }
+    .about {
+        gap: 5rem;
+    }
+    .footer {
+        padding: 2rem 4%;
+    }
+}
+
+@media (max-width: 895px) {
+    #menu-icon {
+        display: block;
+        cursor: pointer;
+    }
+   .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 2rem 4% 3rem;
+        background: rgba(17, 17, 17, 0.96);
+        border-bottom: 1px solid rgba(4, 255, 251, 0.25);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        display: none;
+        text-align: center;
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar a {
+        display: block;
+        width: fit-content;
+        font-size: 2.2rem;
+        margin: 2rem auto;
+        padding-bottom: 0.4rem;
+    }
+    .home-content h3 {
+        font-size: 2.6rem;
+    }
+    .home-content h1 {
+        font-size: 5rem;
+    }
+    .home-img img {
+        width: 26rem;
+        height: 26rem;
+    }
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-content {
+        max-width: 100%;
+    }
+    .about-content h2 {
+        text-align: center;
+    }
+    .about .text-animation {
+        display: none;
+    }
+    .about-code {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 2rem;
+        text-align: left;
+    }
+    .about-code pre {
+        font-size: 1.4rem;
+        line-height: 1.6;
+    }
+    .heading {
+        font-size: 5.5rem;
+    }
+    .scroll-down {
+        position: static;
+        margin-top: 2rem;
+    }
+    .about .text-animation {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+    html {
+        font-size: 50%;
+    }
+    .home-content h1 {
+        font-size: 4.2rem;
+    }
+    .text-animation {
+        font-size: 2.2rem;
+    }
+    .about-code {
+        padding: 1.6rem;
+    }
+    .about-code pre {
+        font-size: 1.25rem;
+    }
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+    .contact-email {
+        font-size: 1.6rem;
+        padding: 1.2rem 2.2rem;
+    }
 }
