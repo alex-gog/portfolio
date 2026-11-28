@@ -228,12 +228,10 @@ span{
     }
 }
 .scroll-down {
-    position: absolute;
-    bottom: 2.5rem;
-    font-size: 3.2rem;
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 3.5rem;
     color: var(--main-color);
-    opacity: 0.7;
-    transition: 0.3s ease;
     animation: bounce 2s infinite;
 }
 
@@ -567,6 +565,27 @@ span{
     }
     .about .text-animation {
         display: none;
+    }
+}
+
+@media (max-height: 850px) {
+    .home {
+        padding-top: 9.5rem;
+        padding-bottom: 2.5rem;
+        gap: 1.2rem;
+    }
+
+    .home-img img {
+        width: 21rem;
+        height: 21rem;
+    }
+
+    .home-content h1 {
+        font-size: 5.5rem;
+    }
+
+    .social-icons a {
+        margin: 1.8rem 1.5rem 1rem 0;
     }
 }
 
